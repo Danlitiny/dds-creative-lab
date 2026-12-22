@@ -1,6 +1,10 @@
 
+import StudioHeader from './components/StudioHeader'
+import SlideSidebar from './components/SlideSidebar'
+import PropertiesPanel from './components/PropertiesPanel'
 import { useState } from 'react'
 import './App.css'
+import SlidePreview from './components/SlidePreview'
 
 function App() {
   const [slides, setSlides] = useState([
@@ -33,51 +37,38 @@ function App() {
     setSlides([...slides, newSlide])
     setSelectedSlide(slides.length)
   }
+    function updateSelectedSlide(field, value) {
+    setSlides(
+      slides.map((slide, index) =>
+        index === selectedSlide
+          ? { ...slide, [field]: value }
+          : slide
+      )
+    )
+  }
 
   return (
     <main className="studio">
-      <header className="studio-header">
-        <h1>DDS Presentation Studio</h1>
-        <p>Your creative workspace.</p>
-      </header>
+      <StudioHeader />
 
       <div className="editor">
-        <aside className="slide-sidebar">
-          <h2>Slides</h2>
+        <SlideSidebar
+  slides={slides}
+  selectedSlide={selectedSlide}
+  onSelectSlide={setSelectedSlide}
+  onAddSlide={addSlide}
+/>
 
-          <button onClick={addSlide}>
-            + Add slide
-          </button>
+        <SlidePreview
+  slide={slides[selectedSlide]}
+  selectedSlide={selectedSlide}
+  totalSlides={slides.length}
+/>
 
-          {slides.map((slide, index) => (
-            <button
-              key={index}
-              className={`slide-thumbnail ${
-                selectedSlide === index ? 'active' : ''
-              }`}
-              onClick={() => setSelectedSlide(index)}
-            >
-              <span>Slide {index + 1}</span>
-              <strong>{slide.title}</strong>
-            </button>
-          ))}
-        </aside>
-
-        <section className="slide-workspace">
-          <div
-            className="slide-preview"
-            style={{
-              backgroundColor: slides[selectedSlide].background,
-            }}
-          >
-            <h2>{slides[selectedSlide].title}</h2>
-            <p>{slides[selectedSlide].subtitle}</p>
-          </div>
-
-          <p className="slide-counter">
-            Slide {selectedSlide + 1} of {slides.length}
-          </p>
-        </section>
+        <PropertiesPanel
+          slide={slides[selectedSlide]}
+          onUpdate={updateSelectedSlide}
+        />
       </div>
     </main>
   )

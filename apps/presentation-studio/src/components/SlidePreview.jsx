@@ -1,0 +1,20 @@
+
+function SlidePreview({ slide, selectedSlide, totalSlides }) {
+  return (
+    <section className="slide-workspace">
+      <div
+        className="slide-preview"
+        style={{ backgroundColor: slide.background }}
+      >
+        <h2>{slide.title}</h2>
+        <p>{slide.subtitle}</p>
+      </div>
+
+      <p className="slide-counter">
+        Slide {selectedSlide + 1} of {totalSlides}
+      </p>
+    </section>
+  )
+}
+
+export default SlidePreview
