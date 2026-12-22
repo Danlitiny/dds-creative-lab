@@ -19,6 +19,30 @@ function PropertiesPanel({ slide, onUpdate }) {
       />
       <label>Background colour</label>
       <label>Title font size</label>
+      <label>Title font weight</label>
+<select
+  value={slide.fontWeight}
+  onChange={(event) =>
+    onUpdate('fontWeight', Number(event.target.value))
+  }
+>
+  <option value={400}>Regular</option>
+  <option value={500}>Medium</option>
+  <option value={600}>Semi-bold</option>
+  <option value={700}>Bold</option>
+</select>
+
+<label>Title alignment</label>
+<select
+  value={slide.textAlign}
+  onChange={(event) =>
+    onUpdate('textAlign', event.target.value)
+  }
+>
+  <option value="left">Left</option>
+  <option value="center">Centre</option>
+  <option value="right">Right</option>
+</select>
 
 <input
   type="number"

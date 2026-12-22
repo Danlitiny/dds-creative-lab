@@ -13,18 +13,24 @@ function App() {
       subtitle: 'A new way to communicate ideas.',
       background: '#d1b1f8',
       fontSize: 42,
+      fontWeight: 400,
+      textAlign: 'left',
     },
     {
       title: 'Our vision',
       subtitle: 'Turning ideas into meaningful experiences.',
       background: '#DCEBE4',
       fontSize: 42,
+      fontWeight: 400,
+      textAlign: 'left',
     },
     {
       title: 'Let’s work together',
       subtitle: 'Building something worth remembering.',
       background: '#F5E6D6',
       fontSize: 42,
+      fontWeight: 400,
+      textAlign: 'left',
     },
   ])
 
@@ -36,6 +42,8 @@ function App() {
       subtitle: 'Add your content here.',
       background: '#E9E1F5',
       fontSize: 42,
+      fontWeight: 400,
+      textAlign: 'left',
     }
 
     setSlides([...slides, newSlide])
