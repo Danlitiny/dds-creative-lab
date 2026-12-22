@@ -1,4 +1,6 @@
 
+import SelectControl from './SelectControl'
+
 function PropertiesPanel({ slide, onUpdate }) {
   return (
     <aside className="properties-panel">
@@ -17,84 +19,83 @@ function PropertiesPanel({ slide, onUpdate }) {
         onChange={(event) => onUpdate('subtitle', event.target.value)}
         rows={4}
       />
+
       <label>Background colour</label>
+      <input
+        type="color"
+        value={slide.background}
+        onChange={(event) => onUpdate('background', event.target.value)}
+      />
+
       <label>Title font size</label>
-      <label>Title font weight</label>
-<select
-  value={slide.fontWeight}
-  onChange={(event) =>
-    onUpdate('fontWeight', Number(event.target.value))
-  }
->
-  <option value={400}>Regular</option>
-  <option value={500}>Medium</option>
-  <option value={600}>Semi-bold</option>
-  <option value={700}>Bold</option>
-</select>
+      <input
+        type="number"
+        min="12"
+        max="100"
+        value={slide.fontSize}
+        onChange={(event) =>
+          onUpdate('fontSize', Number(event.target.value))
+        }
+      />
 
-<label>Title alignment</label>
-<select
-  value={slide.textAlign}
-  onChange={(event) =>
-    onUpdate('textAlign', event.target.value)
-  }
->
-  <option value="left">Left</option>
-  <option value="center">Centre</option>
-  <option value="right">Right</option>
-</select>
+      <SelectControl
+        label="Title font weight"
+        value={slide.fontWeight}
+        onChange={(value) => onUpdate('fontWeight', Number(value))}
+        options={[
+          { value: 400, label: 'Regular' },
+          { value: 500, label: 'Medium' },
+          { value: 600, label: 'Semi-bold' },
+          { value: 700, label: 'Bold' },
+        ]}
+      />
 
-<label>Subtitle font size</label>
-<input
-  type="number"
-  min="10"
-  max="60"
-  value={slide.subtitleFontSize}
-  onChange={(event) =>
-    onUpdate('subtitleFontSize', Number(event.target.value))
-  }
-/>
+      <SelectControl
+        label="Title alignment"
+        value={slide.textAlign}
+        onChange={(value) => onUpdate('textAlign', value)}
+        options={[
+          { value: 'left', label: 'Left' },
+          { value: 'center', label: 'Centre' },
+          { value: 'right', label: 'Right' },
+        ]}
+      />
 
-<label>Subtitle font weight</label>
-<select
-  value={slide.subtitleFontWeight}
-  onChange={(event) =>
-    onUpdate('subtitleFontWeight', Number(event.target.value))
-  }
->
-  <option value={400}>Regular</option>
-  <option value={500}>Medium</option>
-  <option value={600}>Semi-bold</option>
-  <option value={700}>Bold</option>
-</select>
+      <label>Subtitle font size</label>
+      <input
+        type="number"
+        min="10"
+        max="60"
+        value={slide.subtitleFontSize}
+        onChange={(event) =>
+          onUpdate('subtitleFontSize', Number(event.target.value))
+        }
+      />
 
-<label>Subtitle alignment</label>
-<select
-  value={slide.subtitleTextAlign}
-  onChange={(event) =>
-    onUpdate('subtitleTextAlign', event.target.value)
-  }
->
-  <option value="left">Left</option>
-  <option value="center">Centre</option>
-  <option value="right">Right</option>
-</select>
+      <SelectControl
+        label="Subtitle font weight"
+        value={slide.subtitleFontWeight}
+        onChange={(value) =>
+          onUpdate('subtitleFontWeight', Number(value))
+        }
+        options={[
+          { value: 400, label: 'Regular' },
+          { value: 500, label: 'Medium' },
+          { value: 600, label: 'Semi-bold' },
+          { value: 700, label: 'Bold' },
+        ]}
+      />
 
-<input
-  type="number"
-  min="12"
-  max="100"
-  value={slide.fontSize}
-  onChange={(event) =>
-    onUpdate('fontSize', Number(event.target.value))
-  }
-/>
-
-<input
-  type="color"
-  value={slide.background}
-  onChange={(event) => onUpdate('background', event.target.value)}
-/>
+      <SelectControl
+        label="Subtitle alignment"
+        value={slide.subtitleTextAlign}
+        onChange={(value) => onUpdate('subtitleTextAlign', value)}
+        options={[
+          { value: 'left', label: 'Left' },
+          { value: 'center', label: 'Centre' },
+          { value: 'right', label: 'Right' },
+        ]}
+      />
     </aside>
   )
 }
