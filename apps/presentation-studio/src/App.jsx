@@ -12,16 +12,19 @@ function App() {
       title: 'Welcome to our presentation',
       subtitle: 'A new way to communicate ideas.',
       background: '#d1b1f8',
+      fontSize: 42,
     },
     {
       title: 'Our vision',
       subtitle: 'Turning ideas into meaningful experiences.',
       background: '#DCEBE4',
+      fontSize: 42,
     },
     {
       title: 'Let’s work together',
       subtitle: 'Building something worth remembering.',
       background: '#F5E6D6',
+      fontSize: 42,
     },
   ])
 
@@ -32,6 +35,7 @@ function App() {
       title: 'New slide',
       subtitle: 'Add your content here.',
       background: '#E9E1F5',
+      fontSize: 42,
     }
 
     setSlides([...slides, newSlide])

@@ -6,7 +6,9 @@ function SlidePreview({ slide, selectedSlide, totalSlides }) {
         className="slide-preview"
         style={{ backgroundColor: slide.background }}
       >
-        <h2>{slide.title}</h2>
+        <h2 style={{ fontSize: `${slide.fontSize}px` }}>
+  {slide.title}
+</h2>
         <p>{slide.subtitle}</p>
       </div>
 

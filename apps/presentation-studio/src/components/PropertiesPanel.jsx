@@ -18,6 +18,17 @@ function PropertiesPanel({ slide, onUpdate }) {
         rows={4}
       />
       <label>Background colour</label>
+      <label>Title font size</label>
+
+<input
+  type="number"
+  min="12"
+  max="100"
+  value={slide.fontSize}
+  onChange={(event) =>
+    onUpdate('fontSize', Number(event.target.value))
+  }
+/>
 
 <input
   type="color"
