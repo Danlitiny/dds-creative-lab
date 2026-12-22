@@ -15,7 +15,15 @@ function SlidePreview({ slide, selectedSlide, totalSlides }) {
 >
   {slide.title}
 </h2>
-        <p>{slide.subtitle}</p>
+        <p
+  style={{
+    fontSize: `${slide.subtitleFontSize}px`,
+    fontWeight: slide.subtitleFontWeight,
+    textAlign: slide.subtitleTextAlign,
+  }}
+>
+  {slide.subtitle}
+</p>
       </div>
 
       <p className="slide-counter">

@@ -44,6 +44,42 @@ function PropertiesPanel({ slide, onUpdate }) {
   <option value="right">Right</option>
 </select>
 
+<label>Subtitle font size</label>
+<input
+  type="number"
+  min="10"
+  max="60"
+  value={slide.subtitleFontSize}
+  onChange={(event) =>
+    onUpdate('subtitleFontSize', Number(event.target.value))
+  }
+/>
+
+<label>Subtitle font weight</label>
+<select
+  value={slide.subtitleFontWeight}
+  onChange={(event) =>
+    onUpdate('subtitleFontWeight', Number(event.target.value))
+  }
+>
+  <option value={400}>Regular</option>
+  <option value={500}>Medium</option>
+  <option value={600}>Semi-bold</option>
+  <option value={700}>Bold</option>
+</select>
+
+<label>Subtitle alignment</label>
+<select
+  value={slide.subtitleTextAlign}
+  onChange={(event) =>
+    onUpdate('subtitleTextAlign', event.target.value)
+  }
+>
+  <option value="left">Left</option>
+  <option value="center">Centre</option>
+  <option value="right">Right</option>
+</select>
+
 <input
   type="number"
   min="12"

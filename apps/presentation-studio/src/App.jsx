@@ -15,6 +15,9 @@ function App() {
       fontSize: 42,
       fontWeight: 400,
       textAlign: 'left',
+      subtitleFontSize: 20,
+subtitleFontWeight: 400,
+subtitleTextAlign: 'left',
     },
     {
       title: 'Our vision',
@@ -23,6 +26,9 @@ function App() {
       fontSize: 42,
       fontWeight: 400,
       textAlign: 'left',
+      subtitleFontSize: 20,
+subtitleFontWeight: 400,
+subtitleTextAlign: 'left',
     },
     {
       title: 'Let’s work together',
@@ -31,6 +37,9 @@ function App() {
       fontSize: 42,
       fontWeight: 400,
       textAlign: 'left',
+      subtitleFontSize: 20,
+subtitleFontWeight: 400,
+subtitleTextAlign: 'left',
     },
   ])
 
@@ -44,6 +53,9 @@ function App() {
       fontSize: 42,
       fontWeight: 400,
       textAlign: 'left',
+      subtitleFontSize: 20,
+subtitleFontWeight: 400,
+subtitleTextAlign: 'left',
     }
 
     setSlides([...slides, newSlide])
