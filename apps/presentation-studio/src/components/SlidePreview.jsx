@@ -11,6 +11,7 @@ function SlidePreview({ slide, selectedSlide, totalSlides }) {
     fontSize: `${slide.fontSize}px`,
     fontWeight: slide.fontWeight,
     textAlign: slide.textAlign,
+    fontFamily: slide.titleFontFamily,
   }}
 >
   {slide.title}
@@ -21,6 +22,7 @@ function SlidePreview({ slide, selectedSlide, totalSlides }) {
     fontWeight: slide.subtitleFontWeight,
     textAlign: slide.subtitleTextAlign,
     color: slide.subtitleColor
+
   }}
 >
   {slide.subtitle}

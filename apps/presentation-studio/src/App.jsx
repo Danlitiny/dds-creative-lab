@@ -19,6 +19,7 @@ function App() {
 subtitleFontWeight: 400,
 subtitleTextAlign: 'left',
 subtitleColor: '#333333',
+titleFontFamily: 'Arial',
     },
     {
       title: 'Our vision',
@@ -31,6 +32,7 @@ subtitleColor: '#333333',
 subtitleFontWeight: 400,
 subtitleTextAlign: 'left',
 subtitleColor: '#333333',
+titleFontFamily: 'Arial',
     },
     {
       title: 'Let’s work together',
@@ -43,6 +45,7 @@ subtitleColor: '#333333',
 subtitleFontWeight: 400,
 subtitleTextAlign: 'left',
 subtitleColor: '#333333',
+titleFontFamily: 'Arial',
     },
   ])
 
@@ -60,6 +63,7 @@ subtitleColor: '#333333',
 subtitleFontWeight: 400,
 subtitleTextAlign: 'left',
 subtitleColor: '#333333',
+titleFontFamily: 'Arial',
     }
 
     setSlides([...slides, newSlide])
