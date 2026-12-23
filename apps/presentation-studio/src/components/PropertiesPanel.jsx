@@ -108,6 +108,20 @@ function PropertiesPanel({ slide, onUpdate }) {
         ]}
       />
 
+<SelectControl
+  label="Subtitle font family"
+  value={slide.subtitleFontFamily}
+  onChange={(value) =>
+    onUpdate('subtitleFontFamily', value)
+  }
+  options={[
+    { value: 'Arial', label: 'Arial' },
+    { value: 'Georgia', label: 'Georgia' },
+    { value: 'Verdana', label: 'Verdana' },
+    { value: 'Trebuchet MS', label: 'Trebuchet MS' },
+    { value: 'Times New Roman', label: 'Times New Roman' },
+  ]}
+/>
       <SelectControl
         label="Subtitle alignment"
         value={slide.subtitleTextAlign}

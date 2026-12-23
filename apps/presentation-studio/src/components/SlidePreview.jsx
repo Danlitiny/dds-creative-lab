@@ -16,13 +16,13 @@ function SlidePreview({ slide, selectedSlide, totalSlides }) {
 >
   {slide.title}
 </h2>
-        <p
+       <p
   style={{
     fontSize: `${slide.subtitleFontSize}px`,
     fontWeight: slide.subtitleFontWeight,
     textAlign: slide.subtitleTextAlign,
-    color: slide.subtitleColor
-
+    color: slide.subtitleColor,
+    fontFamily: slide.subtitleFontFamily,
   }}
 >
   {slide.subtitle}
