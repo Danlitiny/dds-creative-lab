@@ -71,6 +71,14 @@ function PropertiesPanel({ slide, onUpdate }) {
           onUpdate('subtitleFontSize', Number(event.target.value))
         }
       />
+      <label>Subtitle colour</label>
+<input
+  type="color"
+  value={slide.subtitleColor}
+  onChange={(event) =>
+    onUpdate('subtitleColor', event.target.value)
+  }
+/>
 
       <SelectControl
         label="Subtitle font weight"
