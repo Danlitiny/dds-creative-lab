@@ -1,10 +1,34 @@
 
+import { useState } from 'react'
 import StudioHeader from './components/StudioHeader'
 import SlideSidebar from './components/SlideSidebar'
 import PropertiesPanel from './components/PropertiesPanel'
-import { useState } from 'react'
-import './App.css'
 import SlidePreview from './components/SlidePreview'
+import './App.css'
+
+// Title typography presets
+const typographyPresets = {
+  display: {
+    fontSize: 56,
+    fontWeight: 700,
+    fontFamily: 'Georgia',
+  },
+  heading: {
+    fontSize: 40,
+    fontWeight: 600,
+    fontFamily: 'Arial',
+  },
+  subheading: {
+    fontSize: 28,
+    fontWeight: 500,
+    fontFamily: 'Arial',
+  },
+  body: {
+    fontSize: 20,
+    fontWeight: 400,
+    fontFamily: 'Arial',
+  },
+}
 
 function App() {
   const [slides, setSlides] = useState([
@@ -73,11 +97,30 @@ function App() {
     setSlides([...slides, newSlide])
     setSelectedSlide(slides.length)
   }
-    function updateSelectedSlide(field, value) {
+
+  function updateSelectedSlide(field, value) {
     setSlides(
       slides.map((slide, index) =>
         index === selectedSlide
           ? { ...slide, [field]: value }
+          : slide
+      )
+    )
+  }
+
+  // Apply a typography preset to the selected slide
+  function applyTitlePreset(presetName) {
+    const preset = typographyPresets[presetName]
+
+    setSlides(
+      slides.map((slide, index) =>
+        index === selectedSlide
+          ? {
+              ...slide,
+              fontSize: preset.fontSize,
+              fontWeight: preset.fontWeight,
+              titleFontFamily: preset.fontFamily,
+            }
           : slide
       )
     )
@@ -89,21 +132,22 @@ function App() {
 
       <div className="editor">
         <SlideSidebar
-  slides={slides}
-  selectedSlide={selectedSlide}
-  onSelectSlide={setSelectedSlide}
-  onAddSlide={addSlide}
-/>
+          slides={slides}
+          selectedSlide={selectedSlide}
+          onSelectSlide={setSelectedSlide}
+          onAddSlide={addSlide}
+        />
 
         <SlidePreview
-  slide={slides[selectedSlide]}
-  selectedSlide={selectedSlide}
-  totalSlides={slides.length}
-/>
+          slide={slides[selectedSlide]}
+          selectedSlide={selectedSlide}
+          totalSlides={slides.length}
+        />
 
         <PropertiesPanel
           slide={slides[selectedSlide]}
           onUpdate={updateSelectedSlide}
+          onApplyTitlePreset={applyTitlePreset}
         />
       </div>
     </main>
