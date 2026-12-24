@@ -1,137 +1,75 @@
+import { templates } from '../data/templates'
 
-import SelectControl from './SelectControl'
+const fontOptions = ['Arial', 'Georgia', 'Verdana', 'Trebuchet MS', 'Times New Roman']
+const weightOptions = [
+  { value: 400, label: 'Regular' },
+  { value: 500, label: 'Medium' },
+  { value: 600, label: 'Semi-bold' },
+  { value: 700, label: 'Bold' },
+]
 
-function PropertiesPanel({ slide, onUpdate }) {
+function Field({ label, children }) {
+  return <label className="field"><span>{label}</span>{children}</label>
+}
+
+function PropertiesPanel({ slide, onUpdate, onApplyTemplate, onApplyTitlePreset, onApplySubtitlePreset }) {
+  if (!slide) return <aside className="properties-panel empty-panel">Select a slide to edit its properties.</aside>
+
   return (
     <aside className="properties-panel">
-      <h2>Properties</h2>
+      <div className="panel-heading"><div><span className="eyebrow-small">CUSTOMISE</span><h2>Slide properties</h2></div></div>
+      <Field label="Layout preset">
+        <select value={slide.layout || 'minimal'} onChange={(e) => onApplyTemplate(e.target.value)}>
+          {templates.map((template) => <option key={template.id} value={template.id}>{template.name}</option>)}
+        </select>
+      </Field>
 
-      <label>Slide title</label>
-      <input
-        type="text"
-        value={slide.title}
-        onChange={(event) => onUpdate('title', event.target.value)}
-      />
+      <div className="field-group-title">CONTENT</div>
+      <Field label="Eyebrow / label">
+        <input value={slide.eyebrow} onChange={(e) => onUpdate('eyebrow', e.target.value)} placeholder="Small section label" />
+      </Field>
+      <Field label="Slide title">
+        <textarea rows="3" value={slide.title} onChange={(e) => onUpdate('title', e.target.value)} />
+      </Field>
+      <Field label="Subtitle">
+        <textarea rows="4" value={slide.subtitle} onChange={(e) => onUpdate('subtitle', e.target.value)} />
+      </Field>
 
-      <label>Slide subtitle</label>
-      <textarea
-        value={slide.subtitle}
-        onChange={(event) => onUpdate('subtitle', event.target.value)}
-        rows={4}
-      />
+      <div className="field-group-title">TITLE TYPOGRAPHY</div>
+      <Field label="Title preset">
+        <select value={slide.titlePreset || ''} onChange={(e) => e.target.value && onApplyTitlePreset(e.target.value)}>
+          <option value="">Custom</option><option value="display">Display</option><option value="heading">Heading</option><option value="subheading">Subheading</option><option value="body">Body</option>
+        </select>
+      </Field>
+      <div className="field-row">
+        <Field label="Size (px)"><input type="number" min="12" max="100" value={slide.titleSize} onChange={(e) => onUpdate('titleSize', Number(e.target.value))} /></Field>
+        <Field label="Weight"><select value={slide.titleWeight} onChange={(e) => onUpdate('titleWeight', Number(e.target.value))}>{weightOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></Field>
+      </div>
+      <Field label="Font family"><select value={slide.titleFont} onChange={(e) => onUpdate('titleFont', e.target.value)}>{fontOptions.map((font) => <option key={font}>{font}</option>)}</select></Field>
+      <Field label="Title alignment"><select value={slide.titleAlign || slide.align || 'left'} onChange={(e) => onUpdate('titleAlign', e.target.value)}><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></Field>
 
-      <label>Background colour</label>
-      <input
-        type="color"
-        value={slide.background}
-        onChange={(event) => onUpdate('background', event.target.value)}
-      />
+      <div className="field-group-title">SUBTITLE TYPOGRAPHY</div>
+      <Field label="Subtitle preset">
+        <select value={slide.subtitlePreset || ''} onChange={(e) => e.target.value && onApplySubtitlePreset(e.target.value)}>
+          <option value="">Custom</option><option value="display">Display</option><option value="heading">Heading</option><option value="subheading">Subheading</option><option value="body">Body</option>
+        </select>
+      </Field>
+      <div className="field-row">
+        <Field label="Size (px)"><input type="number" min="10" max="60" value={slide.subtitleSize} onChange={(e) => onUpdate('subtitleSize', Number(e.target.value))} /></Field>
+        <Field label="Weight"><select value={slide.subtitleWeight} onChange={(e) => onUpdate('subtitleWeight', Number(e.target.value))}>{weightOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></Field>
+      </div>
+      <Field label="Font family"><select value={slide.subtitleFont} onChange={(e) => onUpdate('subtitleFont', e.target.value)}>{fontOptions.map((font) => <option key={font}>{font}</option>)}</select></Field>
+      <Field label="Subtitle alignment"><select value={slide.subtitleAlign || slide.align || 'left'} onChange={(e) => onUpdate('subtitleAlign', e.target.value)}><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></Field>
 
-      <label>Title font size</label>
-      <input
-        type="number"
-        min="12"
-        max="100"
-        value={slide.fontSize}
-        onChange={(event) =>
-          onUpdate('fontSize', Number(event.target.value))
-        }
-      />
-
-      <SelectControl
-        label="Title font weight"
-        value={slide.fontWeight}
-        onChange={(value) => onUpdate('fontWeight', Number(value))}
-        options={[
-          { value: 400, label: 'Regular' },
-          { value: 500, label: 'Medium' },
-          { value: 600, label: 'Semi-bold' },
-          { value: 700, label: 'Bold' },
-        ]}
-      />
-
-<SelectControl
-  label="Title font family"
-  value={slide.titleFontFamily}
-  onChange={(value) =>
-    onUpdate('titleFontFamily', value)
-  }
-  options={[
-    { value: 'Arial', label: 'Arial' },
-    { value: 'Georgia', label: 'Georgia' },
-    { value: 'Verdana', label: 'Verdana' },
-    { value: 'Trebuchet MS', label: 'Trebuchet MS' },
-    { value: 'Times New Roman', label: 'Times New Roman' },
-  ]}
-/>
-      <SelectControl
-        label="Title alignment"
-        value={slide.textAlign}
-        onChange={(value) => onUpdate('textAlign', value)}
-        options={[
-          { value: 'left', label: 'Left' },
-          { value: 'center', label: 'Centre' },
-          { value: 'right', label: 'Right' },
-        ]}
-      />
-
-      <label>Subtitle font size</label>
-      <input
-        type="number"
-        min="10"
-        max="60"
-        value={slide.subtitleFontSize}
-        onChange={(event) =>
-          onUpdate('subtitleFontSize', Number(event.target.value))
-        }
-      />
-      <label>Subtitle colour</label>
-<input
-  type="color"
-  value={slide.subtitleColor}
-  onChange={(event) =>
-    onUpdate('subtitleColor', event.target.value)
-  }
-/>
-
-      <SelectControl
-        label="Subtitle font weight"
-        value={slide.subtitleFontWeight}
-        onChange={(value) =>
-          onUpdate('subtitleFontWeight', Number(value))
-        }
-        options={[
-          { value: 400, label: 'Regular' },
-          { value: 500, label: 'Medium' },
-          { value: 600, label: 'Semi-bold' },
-          { value: 700, label: 'Bold' },
-        ]}
-      />
-
-<SelectControl
-  label="Subtitle font family"
-  value={slide.subtitleFontFamily}
-  onChange={(value) =>
-    onUpdate('subtitleFontFamily', value)
-  }
-  options={[
-    { value: 'Arial', label: 'Arial' },
-    { value: 'Georgia', label: 'Georgia' },
-    { value: 'Verdana', label: 'Verdana' },
-    { value: 'Trebuchet MS', label: 'Trebuchet MS' },
-    { value: 'Times New Roman', label: 'Times New Roman' },
-  ]}
-/>
-      <SelectControl
-        label="Subtitle alignment"
-        value={slide.subtitleTextAlign}
-        onChange={(value) => onUpdate('subtitleTextAlign', value)}
-        options={[
-          { value: 'left', label: 'Left' },
-          { value: 'center', label: 'Centre' },
-          { value: 'right', label: 'Right' },
-        ]}
-      />
+      <div className="field-group-title">COLOUR</div>
+      <div className="field-row">
+        <Field label="Background"><input className="color-input" type="color" value={slide.background} onChange={(e) => onUpdate('background', e.target.value)} /></Field>
+        <Field label="Accent"><input className="color-input" type="color" value={slide.accentColor} onChange={(e) => onUpdate('accentColor', e.target.value)} /></Field>
+      </div>
+      <div className="field-row">
+        <Field label="Title"><input className="color-input" type="color" value={slide.titleColor} onChange={(e) => onUpdate('titleColor', e.target.value)} /></Field>
+        <Field label="Subtitle"><input className="color-input" type="color" value={slide.subtitleColor} onChange={(e) => onUpdate('subtitleColor', e.target.value)} /></Field>
+      </div>
     </aside>
   )
 }

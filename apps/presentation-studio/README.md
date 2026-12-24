@@ -1,16 +1,36 @@
-# React + Vite
+# DDS Presentation Studio V1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite presentation editor for Danlitiny Design Studio.
 
-Currently, two official plugins are available:
+## Features
+- Add, duplicate, delete and reorder slides
+- Edit slide copy, typography, alignment and colours
+- Apply layout presets
+- Automatic local-browser saving
+- Export the selected slide as PNG
+- Export the full deck as PDF
+- Export an editable PowerPoint file (.pptx)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requirements
+- Node.js and npm
+- A modern desktop browser
 
-## React Compiler
+## Install
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite (usually http://localhost:5173).
 
-## Expanding the ESLint configuration
+## Production build
+```bash
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Important V1 limitations
+- Projects are saved in the current browser using localStorage. They are not synced to an account or cloud.
+- PDF export uses rendered slide images. PowerPoint export creates editable text and shape elements, but does not guarantee pixel-identical rendering or preserve every font available on the browser.
+- Only system fonts are included in the editable PowerPoint output.
+- This is a single-user local prototype, not a multi-user hosted product.
